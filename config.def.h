@@ -112,6 +112,9 @@ static const char *dimmer[]     = { "brightnessctl", "set", "10%-", NULL };
 static const char *lockcmd[]    = { "slock", NULL };
 static const char *filecmd[]    = { "pcmanfm", NULL };
 static const char *browsercmd[] = { "firefox", NULL };
+static const char *scrcmd[]     = { "screenshot.sh", NULL };
+static const char *scrselcmd[]  = { "screenshotsel.sh", NULL };
+static const char *scractcmd[]  = { "screenshotact.sh", NULL };
 
 static const Key keys[] = {
 	/* modifier                     key           function        argument */
@@ -120,6 +123,9 @@ static const Key keys[] = {
 	{ MODKEY,                       XK_e,         spawn,          {.v = filecmd } },
 	{ MODKEY,                       XK_w,         spawn,          {.v = browsercmd } },
 	{ MODKEY|ShiftMask,             XK_l,         spawn,          {.v = lockcmd } },
+    { 0,                            XK_Print,     spawn,          {.v = scrcmd } },
+    { ShiftMask,                    XK_Print,     spawn,          {.v = scrselcmd } },
+    { Mod1Mask,                     XK_Print,     spawn,          {.v = scractcmd } },
 
 	{ MODKEY,                       XK_b,         togglebar,      {0} },
 	STACKKEYS(MODKEY,                             focus)
